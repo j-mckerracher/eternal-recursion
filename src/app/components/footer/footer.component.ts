@@ -12,7 +12,7 @@ import { Component } from '@angular/core';
             <h2 class="cta-heading">Open to<br><em>new conversations.</em></h2>
             <a href="mailto:mckerracher@gmail.com" class="cta-email">
               mckerracher&#64;gmail.com
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 13L13 3M13 3H7M13 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
             </a>
@@ -26,21 +26,32 @@ import { Component } from '@angular/core';
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#publications">Publications</a></li>
+                <li><a href="#accessibility">Accessibility</a></li>
               </ul>
             </div>
 
             <div class="footer-nav-group">
               <div class="nav-group-label">Projects</div>
               <ul>
-                <li><a href="https://approx-bit.vercel.app/" target="_blank" rel="noopener">ApproxBit</a></li>
-                <li><a href="https://vogs-cp.vercel.app/" target="_blank" rel="noopener">VOGS-CP</a></li>
-                <li><a href="https://www.frescodata.xyz" target="_blank" rel="noopener">FRESCO</a></li>
-                <li><a href="https://agile-3-d-demo.vercel.app/" target="_blank" rel="noopener">AGILE3D</a></li>
-                <li><a href="https://tgl-demo.vercel.app/" target="_blank" rel="noopener">TGL Demo</a></li>
+                <li><a href="https://approx-bit.vercel.app/" target="_blank" rel="noopener">ApproxBit<span class="sr-only"> (opens in new tab)</span></a></li>
+                <li><a href="https://vogs-cp.vercel.app/" target="_blank" rel="noopener">VOGS-CP<span class="sr-only"> (opens in new tab)</span></a></li>
+                <li><a href="https://www.frescodata.xyz" target="_blank" rel="noopener">FRESCO<span class="sr-only"> (opens in new tab)</span></a></li>
+                <li><a href="https://agile-3-d-demo.vercel.app/" target="_blank" rel="noopener">AGILE3D<span class="sr-only"> (opens in new tab)</span></a></li>
+                <li><a href="https://tgl-demo.vercel.app/" target="_blank" rel="noopener">TGL Demo<span class="sr-only"> (opens in new tab)</span></a></li>
               </ul>
             </div>
           </div>
         </div>
+
+        <section class="footer-a11y" id="accessibility" aria-labelledby="accessibility-heading">
+          <h2 class="a11y-heading" id="accessibility-heading">Accessibility</h2>
+          <p class="a11y-text">
+            This site targets WCAG 2.2 Level AA. If you encounter an accessibility barrier,
+            please email
+            <a href="mailto:mckerracher@gmail.com">mckerracher&#64;gmail.com</a>
+            so it can be fixed.
+          </p>
+        </section>
 
         <div class="footer-bottom">
           <div class="footer-sig">
@@ -146,18 +157,22 @@ import { Component } from '@angular/core';
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 4px;
       }
 
       a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 2px 0;
         font-size: 0.83rem;
-        color: #4a5060;
+        color: #8a90a0;
         text-decoration: none;
         font-weight: 300;
         transition: color 0.2s ease;
         letter-spacing: 0.01em;
 
-        &:hover { color: #9aa0b0; }
+        &:hover { color: #e8e2d6; }
       }
     }
 
@@ -167,7 +182,40 @@ import { Component } from '@angular/core';
       font-weight: 300;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #2a3040;
+      color: #8a90a0;
+    }
+
+    .footer-a11y {
+      margin-bottom: 48px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      max-width: 620px;
+    }
+
+    .a11y-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #e8e2d6;
+      margin-bottom: 8px;
+    }
+
+    .a11y-text {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #9aa0b0;
+      line-height: 1.7;
+
+      a {
+        display: inline-block;
+        min-height: 24px;
+        padding: 2px 0;
+        color: #4a8ef7;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover { color: #8ab4ff; }
+      }
     }
 
     .footer-bottom {
@@ -203,7 +251,7 @@ import { Component } from '@angular/core';
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       font-weight: 300;
-      color: #3a4050;
+      color: #8a90a0;
       letter-spacing: 0.08em;
     }
 
@@ -214,11 +262,11 @@ import { Component } from '@angular/core';
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
       font-weight: 300;
-      color: #2a3040;
+      color: #8a90a0;
       letter-spacing: 0.06em;
     }
 
-    .copy-sep { color: #1a2030; }
+    .copy-sep { color: #8a90a0; }
 
     @media (max-width: 768px) {
       .footer-top {
@@ -228,6 +276,8 @@ import { Component } from '@angular/core';
 
       .footer-nav {
         justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 32px;
       }
 
       .footer-bottom {

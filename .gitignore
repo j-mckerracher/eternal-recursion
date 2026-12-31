@@ -8,6 +8,10 @@ yarn-error.log*
 dist/
 .angular/
 
+# Playwright
+test-results/
+playwright-report/
+
 # IDE
 .vscode/
 .idea/
