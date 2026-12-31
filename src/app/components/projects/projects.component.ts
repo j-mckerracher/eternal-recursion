@@ -14,13 +14,13 @@ interface Project {
   selector: 'app-projects',
   standalone: true,
   template: `
-    <section class="projects" id="projects">
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-label reveal" #reveal>
             <span>03</span> Projects
           </div>
-          <h2 class="section-title reveal" #reveal>Selected Work</h2>
+          <h2 class="section-title reveal" id="projects-heading" #reveal>Selected Work</h2>
           <p class="section-subtitle reveal" #reveal>
             Research demos, data platforms, and interactive visualizations.
           </p>
@@ -43,7 +43,7 @@ interface Project {
 
               <div class="card-body">
                 <div class="card-icon">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none">
                     <rect x="2" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/>
                     <rect x="11" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/>
                     <rect x="2" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/>
@@ -62,11 +62,12 @@ interface Project {
                   }
                 </div>
                 <div class="card-arrow">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 13L13 3M13 3H7M13 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
                   </svg>
                 </div>
               </div>
+              <span class="sr-only"> (opens in new tab)</span>
             </a>
           }
         </div>
@@ -106,7 +107,7 @@ interface Project {
       align-items: center;
       gap: 12px;
 
-      span { opacity: 0.5; }
+      span { opacity: 1; }
 
       &::after {
         content: '';
@@ -130,7 +131,7 @@ interface Project {
 
     .section-subtitle {
       font-size: 0.9rem;
-      color: #5a6070;
+      color: #8a90a0;
       font-weight: 300;
       line-height: 1.7;
     }
@@ -212,7 +213,7 @@ interface Project {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #4a5060;
+      color: #8a90a0;
       margin-bottom: 20px;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
@@ -235,12 +236,11 @@ interface Project {
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 14px;
-      opacity: 0.7;
     }
 
     .card-desc {
       font-size: 0.82rem;
-      color: #5a6070;
+      color: #8a90a0;
       line-height: 1.7;
       font-weight: 300;
     }
@@ -264,7 +264,7 @@ interface Project {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
       font-weight: 300;
-      color: #4a5060;
+      color: #8a90a0;
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.05);
       padding: 2px 8px;
@@ -273,7 +273,7 @@ interface Project {
     }
 
     .card-arrow {
-      color: #3a4060;
+      color: #8a90a0;
       transition: color 0.2s ease, transform 0.2s ease;
       flex-shrink: 0;
     }

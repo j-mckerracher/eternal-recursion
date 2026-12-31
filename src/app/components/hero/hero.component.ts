@@ -5,23 +5,26 @@ import {
   ElementRef,
   ViewChild,
   NgZone,
+  effect,
+  inject,
 } from '@angular/core';
 import * as THREE from 'three';
+import { MotionService } from '../../services/motion.service';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
   template: `
-    <section class="hero" id="hero">
-      <canvas #heroCanvas class="hero-canvas"></canvas>
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <canvas #heroCanvas class="hero-canvas" aria-hidden="true"></canvas>
 
       <div class="hero-content">
         <div class="hero-label">
-          <span class="label-line"></span>
+          <span class="label-line" aria-hidden="true"></span>
           Software Engineer &amp; Researcher
         </div>
 
-        <h1 class="hero-name">
+        <h1 class="hero-name" id="hero-heading">
           <span class="name-first">Joshua</span>
           <span class="name-last">McKerracher</span>
         </h1>
@@ -34,7 +37,7 @@ import * as THREE from 'three';
         <div class="hero-cta">
           <a href="#projects" class="btn-primary">
             <span>View Work</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
@@ -46,12 +49,12 @@ import * as THREE from 'three';
             <span class="meta-num">5+</span>
             <span class="meta-label">Years Engineering</span>
           </div>
-          <div class="meta-divider"></div>
+          <div class="meta-divider" aria-hidden="true"></div>
           <div class="meta-item">
             <span class="meta-num">2</span>
             <span class="meta-label">Publications</span>
           </div>
-          <div class="meta-divider"></div>
+          <div class="meta-divider" aria-hidden="true"></div>
           <div class="meta-item">
             <span class="meta-num">20M+</span>
             <span class="meta-label">HPC Jobs Analyzed</span>
@@ -59,7 +62,7 @@ import * as THREE from 'three';
         </div>
       </div>
 
-      <div class="hero-scroll">
+      <div class="hero-scroll" aria-hidden="true">
         <span class="scroll-text">Scroll</span>
         <div class="scroll-bar"><div class="scroll-progress"></div></div>
       </div>
@@ -135,7 +138,7 @@ import * as THREE from 'three';
     .name-last {
       font-size: clamp(4rem, 10vw, 9rem);
       color: transparent;
-      -webkit-text-stroke: 1px rgba(232, 226, 214, 0.35);
+      -webkit-text-stroke: 1px rgba(232, 226, 214, 0.65);
       letter-spacing: -0.02em;
       animation: fadeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
     }
@@ -168,7 +171,7 @@ import * as THREE from 'three';
       align-items: center;
       gap: 10px;
       padding: 14px 28px;
-      background: #4a8ef7;
+      background: #2563eb;
       color: #fff;
       font-family: 'DM Sans', sans-serif;
       font-size: 0.85rem;
@@ -179,7 +182,7 @@ import * as THREE from 'three';
       transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 
       &:hover {
-        background: #6aa3ff;
+        background: #1d4ed8;
         transform: translateY(-2px);
         box-shadow: 0 8px 32px rgba(74, 142, 247, 0.3);
       }
@@ -189,7 +192,7 @@ import * as THREE from 'three';
       display: inline-flex;
       align-items: center;
       padding: 14px 28px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       color: #9aa0b0;
       font-family: 'DM Sans', sans-serif;
       font-size: 0.85rem;
@@ -199,7 +202,7 @@ import * as THREE from 'three';
       transition: border-color 0.2s ease, color 0.2s ease;
 
       &:hover {
-        border-color: rgba(255,255,255,0.3);
+        border-color: rgba(255, 255, 255, 0.7);
         color: #e8e2d6;
       }
     }
@@ -207,6 +210,7 @@ import * as THREE from 'three';
     .hero-meta {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 32px;
       animation: fadeSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
     }
@@ -228,7 +232,7 @@ import * as THREE from 'three';
     .meta-label {
       font-size: 0.72rem;
       font-weight: 300;
-      color: #5a6070;
+      color: #8a90a0;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       font-family: 'JetBrains Mono', monospace;
@@ -257,7 +261,7 @@ import * as THREE from 'three';
       font-size: 0.6rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #5a6070;
+      color: #8a90a0;
       writing-mode: vertical-rl;
     }
 
@@ -298,16 +302,27 @@ import * as THREE from 'three';
       .name-first, .name-last { font-size: clamp(3rem, 16vw, 5rem); }
       .hero-scroll { display: none; }
     }
+
+    @media (max-width: 360px) {
+      .name-first, .name-last { font-size: clamp(2.5rem, 15vw, 4rem); }
+      .hero-meta { gap: 14px; }
+      .meta-divider { display: none; }
+    }
   `]
 })
 export class HeroComponent implements AfterViewInit, OnDestroy {
   @ViewChild('heroCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
+
+  private readonly motion = inject(MotionService);
 
   private renderer!: THREE.WebGLRenderer;
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
   private animFrameId = 0;
   private frameCount = 0;
+  private initialized = false;
+  private running = false;
+  private destroyed = false;
 
   // Icosahedron
   private icoMesh!: THREE.LineSegments;
@@ -335,22 +350,56 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
   private resizeHandler = () => this.onResize();
 
-  constructor(private ngZone: NgZone) {}
+  constructor(private ngZone: NgZone) {
+    effect(() => {
+      const paused = this.motion.paused();
+      if (this.initialized) {
+        this.applyPaused(paused);
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
     this.ngZone.runOutsideAngular(() => {
       this.initThree();
-      this.animate();
+      this.initialized = true;
+      if (this.motion.paused()) {
+        this.renderer.render(this.scene, this.camera);
+      } else {
+        this.startAnimation();
+      }
     });
     window.addEventListener('mousemove', this.mouseMoveHandler);
     window.addEventListener('resize', this.resizeHandler);
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     cancelAnimationFrame(this.animFrameId);
     window.removeEventListener('mousemove', this.mouseMoveHandler);
     window.removeEventListener('resize', this.resizeHandler);
     this.renderer?.dispose();
+  }
+
+  private applyPaused(paused: boolean): void {
+    this.ngZone.runOutsideAngular(() => {
+      if (paused) {
+        cancelAnimationFrame(this.animFrameId);
+        this.animFrameId = 0;
+        this.running = false;
+        this.renderer.render(this.scene, this.camera);
+      } else if (!this.running && !this.destroyed) {
+        this.startAnimation();
+      }
+    });
+  }
+
+  private startAnimation(): void {
+    if (this.running || this.destroyed) {
+      return;
+    }
+    this.running = true;
+    this.animFrameId = requestAnimationFrame(this.animate);
   }
 
   private initThree(): void {
@@ -518,6 +567,10 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   }
 
   private animate = (): void => {
+    if (this.destroyed || this.motion.paused()) {
+      this.running = false;
+      return;
+    }
     this.animFrameId = requestAnimationFrame(this.animate);
     this.frameCount++;
 
@@ -555,5 +608,8 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    if (this.motion.paused()) {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 }

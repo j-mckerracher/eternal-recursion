@@ -14,36 +14,37 @@ interface Job {
   selector: 'app-experience',
   standalone: true,
   template: `
-    <section class="experience" id="experience">
+    <section class="experience" id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-label reveal" #reveal>
             <span>02</span> Experience
           </div>
-          <h2 class="section-title reveal" #reveal>Where I've<br>Built Things</h2>
+          <h2 class="section-title reveal" id="experience-heading" #reveal>Where I've<br>Built Things</h2>
         </div>
 
         <div class="timeline">
           @for (job of jobs; track job.company; let i = $index) {
             <div class="timeline-item reveal" [class]="'delay-' + (i % 5)" #reveal>
-              <div class="timeline-line">
+              <div class="timeline-line" aria-hidden="true">
                 <div class="timeline-dot" [class.current]="job.current"></div>
                 <div class="timeline-connector"></div>
               </div>
               <div class="timeline-card">
                 <div class="card-header">
                   <div class="card-title-group">
-                    <div class="card-role">{{ job.role }}</div>
+                    <h3 class="card-role">{{ job.role }}</h3>
                     <a [href]="job.url" target="_blank" rel="noopener" class="card-company">
                       {{ job.company }}
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 10 10" fill="none">
                         <path d="M2 8L8 2M8 2H4M8 2v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                       </svg>
+                      <span class="sr-only"> (opens in new tab)</span>
                     </a>
                   </div>
                   <div class="card-period" [class.current]="job.current">
                     @if (job.current) {
-                      <span class="current-dot"></span>
+                      <span class="current-dot" aria-hidden="true"></span>
                     }
                     {{ job.period }}
                   </div>
@@ -82,7 +83,7 @@ interface Job {
       align-items: center;
       gap: 12px;
 
-      span { opacity: 0.5; }
+      span { opacity: 1; }
 
       &::after {
         content: '';
@@ -181,6 +182,8 @@ interface Job {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      min-height: 24px;
+      padding: 2px 0;
       font-size: 0.8rem;
       font-weight: 400;
       color: #4a8ef7;
@@ -188,14 +191,14 @@ interface Job {
       letter-spacing: 0.02em;
       transition: opacity 0.2s;
 
-      &:hover { opacity: 0.75; }
+      &:hover { color: #8ab4ff; }
     }
 
     .card-period {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       font-weight: 300;
-      color: #4a5060;
+      color: #8a90a0;
       letter-spacing: 0.08em;
       white-space: nowrap;
       display: flex;
@@ -203,7 +206,7 @@ interface Job {
       gap: 6px;
       padding-top: 4px;
 
-      &.current { color: #4a8ef7; opacity: 0.8; }
+      &.current { color: #4a8ef7; }
     }
 
     .current-dot {
@@ -217,7 +220,7 @@ interface Job {
 
     .card-desc {
       font-size: 0.87rem;
-      color: #6b7080;
+      color: #8a90a0;
       line-height: 1.75;
       margin-bottom: 14px;
       font-weight: 300;
@@ -232,7 +235,7 @@ interface Job {
 
       li {
         font-size: 0.82rem;
-        color: #5a6470;
+        color: #8a90a0;
         line-height: 1.6;
         padding-left: 14px;
         position: relative;
@@ -242,7 +245,7 @@ interface Job {
           content: '—';
           position: absolute;
           left: 0;
-          color: #3a4060;
+          color: #8a90a0;
           font-size: 0.7rem;
         }
       }

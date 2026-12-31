@@ -4,13 +4,13 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
   selector: 'app-publications',
   standalone: true,
   template: `
-    <section class="publications" id="publications">
+    <section class="publications" id="publications" aria-labelledby="publications-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-label reveal" #reveal>
             <span>04</span> Publications
           </div>
-          <h2 class="section-title reveal" #reveal>Research &amp;<br>Writing</h2>
+          <h2 class="section-title reveal" id="publications-heading" #reveal>Research &amp;<br>Writing</h2>
           <p class="section-subtitle reveal" #reveal>
             Peer-reviewed work on HPC system behavior,<br>resource utilization, and dataset contributions.
           </p>
@@ -29,10 +29,10 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
                 <p class="pub-abstract">{{ pub.abstract }}</p>
                 <div class="pub-footer">
                   <a [href]="pub.url" target="_blank" rel="noopener" class="pub-link">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path d="M2 12L12 2M12 2H6M12 2v6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                     </svg>
-                    Visit Dataset Site
+                    Visit Dataset Site<span class="sr-only"> for {{ pub.title }} (opens in new tab)</span>
                   </a>
                   @for (tag of pub.tags; track tag) {
                     <span class="pub-tag">{{ tag }}</span>
@@ -44,7 +44,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
         </div>
 
         <div class="pub-note reveal" #reveal>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <circle cx="7" cy="7" r="6" stroke="#4a8ef7" stroke-width="1.2" opacity="0.5"/>
             <path d="M7 5v4M7 4v.5" stroke="#4a8ef7" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
           </svg>
@@ -86,7 +86,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
       align-items: center;
       gap: 12px;
 
-      span { opacity: 0.5; }
+      span { opacity: 1; }
 
       &::after {
         content: '';
@@ -110,7 +110,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
 
     .section-subtitle {
       font-size: 0.9rem;
-      color: #5a6070;
+      color: #8a90a0;
       font-weight: 300;
       line-height: 1.8;
     }
@@ -158,7 +158,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
       font-weight: 300;
-      color: #3a4050;
+      color: #8a90a0;
       letter-spacing: 0.08em;
     }
 
@@ -180,7 +180,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
 
     .pub-authors {
       font-size: 0.78rem;
-      color: #4a5060;
+      color: #8a90a0;
       font-weight: 300;
       font-family: 'JetBrains Mono', monospace;
       letter-spacing: 0.02em;
@@ -189,7 +189,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
 
     .pub-abstract {
       font-size: 0.87rem;
-      color: #6a7080;
+      color: #8a90a0;
       line-height: 1.75;
       font-weight: 300;
       max-width: 600px;
@@ -207,16 +207,18 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 24px;
+      padding: 2px 0;
       font-size: 0.78rem;
       font-weight: 400;
       color: #4a8ef7;
       text-decoration: none;
       letter-spacing: 0.02em;
-      transition: opacity 0.2s ease, gap 0.2s ease;
+      transition: color 0.2s ease, gap 0.2s ease;
       font-family: 'DM Sans', sans-serif;
 
       &:hover {
-        opacity: 0.7;
+        color: #8ab4ff;
         gap: 9px;
       }
     }
@@ -225,7 +227,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.6rem;
       font-weight: 300;
-      color: #3a4050;
+      color: #8a90a0;
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.05);
       padding: 2px 8px;
@@ -240,7 +242,7 @@ import { Component, AfterViewInit, ViewChildren, QueryList, ElementRef } from '@
       gap: 8px;
       margin-top: 36px;
       font-size: 0.78rem;
-      color: #3a4050;
+      color: #8a90a0;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 300;
       letter-spacing: 0.04em;

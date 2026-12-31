@@ -3,12 +3,14 @@
   --bg-card: #0c0e1a;
   --bg-card-hover: #111428;
   --text: #e8e2d6;
-  --text-muted: #5a6070;
+  --text-muted: #8a90a0;
   --text-secondary: #9aa0b0;
   --accent: #4a8ef7;
+  --accent-strong: #2563eb;
   --accent-dim: rgba(74, 142, 247, 0.15);
   --accent-gold: #e8a020;
   --accent-gold-dim: rgba(232, 160, 32, 0.12);
+  --focus: #8ab4ff;
   --border: rgba(255, 255, 255, 0.06);
   --border-accent: rgba(74, 142, 247, 0.3);
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -29,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 100%;
 }
 
 body {
@@ -58,9 +60,51 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 ::selection {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 2px;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .container {
@@ -124,6 +168,41 @@ a {
   &.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+// Paused animations and prefers-reduced-motion show the final static state.
+html.animations-paused {
+  scroll-behavior: auto;
+}
+
+html.animations-paused *,
+html.animations-paused *::before,
+html.animations-paused *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.animations-paused .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.animations-playing) {
+    scroll-behavior: auto;
+  }
+
+  html:not(.animations-playing) *,
+  html:not(.animations-playing) *::before,
+  html:not(.animations-playing) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html:not(.animations-playing) .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

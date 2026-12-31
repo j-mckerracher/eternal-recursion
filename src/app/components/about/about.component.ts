@@ -4,14 +4,14 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
   selector: 'app-about',
   standalone: true,
   template: `
-    <section class="about" id="about">
+    <section class="about" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-grid">
           <div class="about-left">
             <div class="section-label reveal" #reveal>
               <span class="label-num">01</span> About
             </div>
-            <h2 class="section-title reveal" #reveal>Engineer.<br><em>Researcher.</em><br>Builder.</h2>
+            <h2 class="section-title reveal" id="about-heading" #reveal>Engineer.<br><em>Researcher.</em><br>Builder.</h2>
             <div class="about-bio reveal" #reveal>
               <p>
                 Hello — I'm Josh. I build resilient, scalable systems at the intersection of
@@ -35,7 +35,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
             </div>
 
             <div class="location reveal" #reveal>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M7 1C4.79 1 3 2.79 3 5c0 3 4 8 4 8s4-5 4-8c0-2.21-1.79-4-4-4z" stroke="#4a8ef7" stroke-width="1.2" fill="none"/>
                 <circle cx="7" cy="5" r="1.5" stroke="#4a8ef7" stroke-width="1.2" fill="none"/>
               </svg>
@@ -45,7 +45,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
 
           <div class="about-right">
             <div class="stack-section reveal" #reveal>
-              <div class="stack-label">Core Stack</div>
+              <h3 class="stack-label">Core Stack</h3>
               <div class="stack-grid">
                 @for (tech of coreStack; track tech.name) {
                   <div class="tech-pill" [class]="'cat-' + tech.cat">
@@ -57,7 +57,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
             </div>
 
             <div class="stack-section reveal delay-1" #reveal>
-              <div class="stack-label">Cloud & Infrastructure</div>
+              <h3 class="stack-label">Cloud &amp; Infrastructure</h3>
               <div class="stack-grid">
                 @for (tech of cloudStack; track tech.name) {
                   <div class="tech-pill" [class]="'cat-' + tech.cat">
@@ -69,7 +69,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
             </div>
 
             <div class="stack-section reveal delay-2" #reveal>
-              <div class="stack-label">Data & Research</div>
+              <h3 class="stack-label">Data &amp; Research</h3>
               <div class="stack-grid">
                 @for (tech of dataStack; track tech.name) {
                   <div class="tech-pill" [class]="'cat-' + tech.cat">
@@ -82,7 +82,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
 
             <div class="education-card reveal delay-3" #reveal>
               <div class="edu-icon">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18" fill="none">
                   <path d="M9 2L1.5 6l7.5 4 7.5-4L9 2z" stroke="#4a8ef7" stroke-width="1.2" stroke-linejoin="round"/>
                   <path d="M1.5 6v5M4.5 7.5V13c0 1.5 2 2.5 4.5 2.5s4.5-1 4.5-2.5V7.5" stroke="#4a8ef7" stroke-width="1.2" stroke-linecap="round"/>
                 </svg>
@@ -134,7 +134,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
       gap: 12px;
 
       .label-num {
-        opacity: 0.5;
+        opacity: 1;
       }
 
       &::after {
@@ -181,7 +181,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
       }
 
       .bio-interests {
-        color: #5a6070;
+        color: #8a90a0;
         font-style: italic;
         font-size: 0.87rem;
       }
@@ -194,7 +194,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 300;
-      color: #5a6070;
+      color: #8a90a0;
       letter-spacing: 0.05em;
     }
 
@@ -217,7 +217,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
       font-weight: 300;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #4a5060;
+      color: #8a90a0;
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(255,255,255,0.04);
     }
@@ -302,7 +302,7 @@ import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@
 
     .edu-also {
       font-size: 0.75rem;
-      color: #5a6070;
+      color: #8a90a0;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 300;
     }

@@ -1,4 +1,4 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, HostListener, ElementRef, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -6,28 +6,37 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <nav [class.scrolled]="isScrolled()" [class.menu-open]="menuOpen()">
+    <nav [class.scrolled]="isScrolled()" [class.menu-open]="menuOpen()" aria-label="Main">
       <div class="nav-inner">
-        <a href="#hero" class="nav-logo" (click)="closeMenu()">
+        <a href="#hero" class="nav-logo" (click)="closeMenu()" aria-label="JM — Joshua McKerracher, home">
           <span class="logo-jm">JM</span>
-          <span class="logo-dot"></span>
+          <span class="logo-dot" aria-hidden="true"></span>
         </a>
 
-        <button class="hamburger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Toggle menu">
+        <button
+          #menuToggle
+          type="button"
+          class="hamburger"
+          [class.open]="menuOpen()"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="primary-nav"
+          [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        >
           <span></span><span></span><span></span>
         </button>
 
-        <ul class="nav-links" [class.open]="menuOpen()">
+        <ul #navLinks id="primary-nav" class="nav-links" [class.open]="menuOpen()">
           @for (link of links; track link.href) {
             <li>
-              <a [href]="link.href" (click)="closeMenu()">
-                <span class="link-index">{{ link.index }}</span>
+              <a [href]="link.href" (click)="onNavLinkClick()">
+                <span class="link-index" aria-hidden="true">{{ link.index }}</span>
                 {{ link.label }}
               </a>
             </li>
           }
           <li>
-            <a href="mailto:mckerracher@gmail.com" class="nav-cta" (click)="closeMenu()">
+            <a href="mailto:mckerracher@gmail.com" class="nav-cta" (click)="closeMenu(true)">
               Contact
             </a>
           </li>
@@ -48,10 +57,18 @@ import { CommonModule } from '@angular/common';
 
     nav.scrolled {
       padding: 16px clamp(24px, 5vw, 60px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    nav.scrolled::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: rgba(7, 8, 15, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      pointer-events: none;
     }
 
     .nav-inner {
@@ -66,6 +83,8 @@ import { CommonModule } from '@angular/common';
       display: flex;
       align-items: center;
       gap: 8px;
+      min-height: 24px;
+      padding: 4px 0;
       text-decoration: none;
     }
 
@@ -104,12 +123,14 @@ import { CommonModule } from '@angular/common';
       display: flex;
       align-items: baseline;
       gap: 6px;
+      min-height: 24px;
+      padding: 4px 0;
       text-decoration: none;
 
       &::after {
         content: '';
         position: absolute;
-        bottom: -4px;
+        bottom: 0;
         left: 0;
         width: 0;
         height: 1px;
@@ -117,7 +138,8 @@ import { CommonModule } from '@angular/common';
         transition: width 0.25s ease;
       }
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         color: #e8e2d6;
         &::after { width: 100%; }
       }
@@ -128,7 +150,6 @@ import { CommonModule } from '@angular/common';
       font-size: 0.6rem;
       font-weight: 300;
       color: #4a8ef7;
-      opacity: 0.7;
     }
 
     .nav-cta {
@@ -136,7 +157,7 @@ import { CommonModule } from '@angular/common';
       font-size: 0.78rem !important;
       font-weight: 500 !important;
       color: #4a8ef7 !important;
-      border: 1px solid rgba(74, 142, 247, 0.35) !important;
+      border: 1px solid rgba(74, 142, 247, 0.8) !important;
       padding: 8px 20px !important;
       border-radius: 2px !important;
       letter-spacing: 0.04em !important;
@@ -144,21 +165,26 @@ import { CommonModule } from '@angular/common';
 
       &::after { display: none !important; }
 
-      &:hover {
-        background: #4a8ef7 !important;
+      &:hover,
+      &:focus-visible {
+        background: #2563eb !important;
         color: #fff !important;
-        border-color: #4a8ef7 !important;
+        border-color: #2563eb !important;
       }
     }
 
     .hamburger {
       display: none;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 5px;
+      min-width: 44px;
+      min-height: 44px;
       cursor: pointer;
       background: none;
       border: none;
-      padding: 4px;
+      padding: 8px;
       z-index: 101;
 
       span {
@@ -188,9 +214,13 @@ import { CommonModule } from '@angular/common';
         background: rgba(7, 8, 15, 0.98);
         backdrop-filter: blur(20px);
         transform: translateX(100%);
+        visibility: hidden;
         transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-        &.open { transform: translateX(0); }
+        &.open {
+          transform: translateX(0);
+          visibility: visible;
+        }
 
         a {
           font-size: 1.1rem;
@@ -200,6 +230,9 @@ import { CommonModule } from '@angular/common';
   `]
 })
 export class NavComponent {
+  @ViewChild('menuToggle') menuToggle?: ElementRef<HTMLButtonElement>;
+  @ViewChild('navLinks') navLinks?: ElementRef<HTMLUListElement>;
+
   isScrolled = signal(false);
   menuOpen = signal(false);
 
@@ -215,11 +248,41 @@ export class NavComponent {
     this.isScrolled.set(window.scrollY > 40);
   }
 
-  toggleMenu() {
-    this.menuOpen.update(v => !v);
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && this.menuOpen()) {
+      this.closeMenu(true);
+    }
   }
 
-  closeMenu() {
+  toggleMenu(): void {
+    const open = !this.menuOpen();
+    this.menuOpen.set(open);
+    if (open) {
+      setTimeout(() => {
+        const firstLink = this.navLinks?.nativeElement.querySelector('a');
+        firstLink?.focus();
+      });
+    } else {
+      this.focusToggle();
+    }
+  }
+
+  onNavLinkClick(): void {
+    this.closeMenu();
+  }
+
+  closeMenu(returnFocus?: boolean): void {
+    if (!this.menuOpen()) {
+      return;
+    }
     this.menuOpen.set(false);
+    if (returnFocus) {
+      this.focusToggle();
+    }
+  }
+
+  private focusToggle(): void {
+    this.menuToggle?.nativeElement.focus();
   }
 }
